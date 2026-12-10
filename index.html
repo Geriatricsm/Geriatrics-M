@@ -1,11 +1,350 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consulta geriátrica</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulario de consulta geriátrica</title>
+<style>
+:root{--ink:#24313b;--muted:#64727d;--line:#dce3e8;--paper:#fff;--bg:#f3f6f8;--accent:#315b69;--soft:#eaf1f3;--warn:#fff5df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.shell{max-width:1120px;margin:auto;padding:22px}.top{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}.top h1{font-size:1.35rem;margin:0 0 5px}.top p{margin:0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white;color:var(--ink);font-weight:650;cursor:pointer}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.notice{background:var(--warn);border:1px solid #eedcae;border-radius:12px;padding:11px 14px;color:#6d5625;margin-bottom:16px;font-size:.9rem}.sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 5px 24px #2337440b}.letterhead{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}.letterhead strong{display:block;font-size:1rem}.letterhead div{font-size:.88rem;color:var(--muted)}.section{margin:22px 0}.section h2{font-size:1.05rem;margin:0 0 13px;padding-bottom:8px;border-bottom:1px solid var(--line);color:var(--accent)}.subhead{font-weight:700;margin:16px 0 9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label,.legend{font-size:.85rem;font-weight:650;color:#46545e}.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5dc;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit;min-height:42px}.field textarea{min-height:82px;resize:vertical}.field [hidden]{display:none!important}.inline{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.check{display:inline-flex;gap:7px;align-items:center;font-size:.9rem}.check input{width:17px;height:17px;accent-color:var(--accent)}.choicebox{border:1px solid var(--line);border-radius:11px;padding:12px;margin:9px 0}.choicebox .legend{margin-bottom:9px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}.apnp-bottom-tabs{margin:18px 0 2px;padding-top:13px;border-top:1px solid var(--line)}.form-actions-bottom{justify-content:flex-end;margin:18px 0 4px;padding:16px 4px 4px;border-top:1px solid var(--line)}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px;cursor:pointer}.tab[aria-selected="true"]{background:var(--soft);border-color:#9eb7c0;color:#244b58;font-weight:700}.tab-panel{border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}.hint{font-size:.8rem;color:var(--muted);margin:5px 0 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:20px}.print-only{display:none}
+@media(max-width:700px){.shell{padding:12px}.top{display:block}.actions{margin-top:12px}.sheet{padding:16px}.grid,.grid.three,.two-col{grid-template-columns:1fr}.letterhead{font-size:.9rem}}
+@media print{@page{size:letter;margin:14mm}body{background:white;font-size:10pt;color:#111}.shell{max-width:none;padding:0}.top,.notice,.actions,.tabs,.hint{display:none!important}.sheet{border:0;box-shadow:none;border-radius:0;padding:0}.letterhead{break-inside:avoid}.section{break-inside:auto;margin:14px 0}.section h2{break-after:avoid;color:#111}.field{break-inside:avoid}.field input,.field select,.field textarea{border:0;border-bottom:1px solid #aaa;border-radius:0;padding:3px 0;min-height:0;background:transparent}.field textarea{min-height:35px}.choicebox{break-inside:avoid;border:0;padding:5px 0}.tab-panel{display:block!important;border:0;padding:0;margin:0}.footer{margin-top:22px}.print-only{display:block}}
+
+/* Documento clínico independiente: no imprime controles del formulario */
+.clinical-report{display:none}
+@media print{
+  @page{size:letter;margin:15mm 16mm}
+  body{background:#fff;color:#111;font:10.5pt/1.42 Georgia,"Times New Roman",serif}
+  .shell{max-width:none;padding:0}
+  #clinicalForm,.top,.notice{display:none!important}
+  .clinical-report{display:block!important}
+  .report-header{text-align:center;border-bottom:1.5px solid #333;padding-bottom:10px;margin-bottom:15px}
+  .report-header h1{font: bold 14pt/1.25 Arial,sans-serif;margin:0 0 5px}
+  .report-header p{font:9pt/1.35 Arial,sans-serif;margin:2px 0}
+  .report-ident{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;margin:0 0 14px;padding:9px 0;border-bottom:1px solid #888}
+  .report-ident div{min-width:0}
+  .report-label{font:bold 8.5pt Arial,sans-serif;color:#333}
+  .report-value{white-space:pre-wrap;overflow-wrap:anywhere}
+  .report-section{margin:13px 0;break-inside:auto}
+  .report-section h2{font:bold 11pt Arial,sans-serif;margin:0 0 7px;padding-bottom:3px;border-bottom:1px solid #777;break-after:avoid}
+  .report-group{margin:8px 0;break-inside:avoid}
+  .report-group h3{font:bold 9.5pt Arial,sans-serif;margin:7px 0 4px}
+  .report-item{display:grid;grid-template-columns: minmax(125px, 30%) 1fr;gap:8px;margin:3px 0;break-inside:avoid}
+  .report-item .report-label{font: bold 8.5pt Arial,sans-serif}
+  .report-checks{margin:3px 0 5px;padding-left:15px}
+  .report-footer{margin-top:24px;padding-top:8px;border-top:1px solid #999;text-align:center;font:8pt Arial,sans-serif;color:#444}
+}
+
+
+@media print {
+  .report-section { margin: 13px 0 15px; }
+  .report-section > h2 {
+    font: bold 11pt Arial,sans-serif; text-transform: none;
+    margin: 0 0 8px; padding: 0 0 4px; border-bottom: 1.4px solid #555;
+    break-after: avoid;
+  }
+  .report-group { margin: 8px 0 10px 10px; break-inside: avoid; }
+  .report-group > h3 {
+    font: bold 9.5pt Arial,sans-serif; margin: 7px 0 4px;
+    color: #222; break-after: avoid;
+  }
+  .report-item {
+    display: grid; grid-template-columns: minmax(150px, 34%) 1fr;
+    gap: 8px; margin: 3px 0 3px 14px; break-inside: avoid;
+  }
+  .report-item .report-label { font: 8.5pt Arial,sans-serif; color:#333; }
+  .report-item .report-value { white-space:pre-wrap; overflow-wrap:anywhere; }
+  .report-bullets { margin: 3px 0 5px 28px; padding-left: 13px; }
+  .report-bullets li { margin: 2px 0; break-inside: avoid; }
+  .report-ident { grid-template-columns: 1fr 1fr; }
+  .report-ident .report-item { margin: 2px 0; grid-template-columns: 110px 1fr; }
+}
+
+
+.range-wrap{display:flex;align-items:center;gap:14px}
+.range-wrap input[type="range"]{flex:1;min-width:0;accent-color:var(--accent,#476b62)}
+.range-wrap output{font-weight:700;min-width:3.5em;text-align:right}
+.food-frequency{border:0;padding:0;margin:0;min-width:0}
+.food-frequency legend{font-weight:600;margin-bottom:8px}
+.number-buttons{display:flex;flex-wrap:wrap;gap:5px}
+.number-option{cursor:pointer}
+.number-option input{position:absolute;opacity:0;pointer-events:none}
+.number-option span{display:grid;place-items:center;min-width:32px;height:32px;border:1px solid var(--line,#cbd5d1);border-radius:8px;background:#fff;font-size:13px}
+.number-option.is-filled span{background:var(--accent,#476b62);color:#fff;border-color:var(--accent,#476b62)}
+.number-option input:checked+span{outline:2px solid var(--accent,#476b62);outline-offset:2px}
+.number-option input:focus-visible+span{outline:2px solid #222;outline-offset:2px}
+
+</style>
 </head>
-<body>
-<p>Preparando la versión completa del formulario geriátrico.</p>
-</body>
-</html>
+<body><main class="shell">
+<header class="top"><div><h1>Consulta geriátrica</h1></div><div class="actions"><button class="btn" type="button" id="fillTest">Cargar respuestas de prueba</button><button class="btn primary" type="button" onclick="window.print()">Vista previa / Generar PDF</button><button class="btn" type="reset" form="clinicalForm">Limpiar formulario</button></div></header>
+
+<form id="clinicalForm"><article class="sheet" id="printArea">
+<div class="letterhead"><strong>Dra. Ana Cecilia Enriquez Olvera · Dr. Jesús Pineda Romo</strong><div>Universidad de Monterrey · Certificados por el Consejo Mexicano de Geriatría</div><div>Álvaro Obregón y Calle 11 No. 1094, Zona Centro · Ensenada, Baja California, México · C.P. 22800</div></div>
+<section class="section"><h2>Identificación</h2><div class="grid"><div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre"></div><div class="field"><label for="expediente">Expediente</label><input id="expediente" name="expediente"></div><div class="field"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date"></div><div class="field"><label for="hora">Hora</label><input id="hora" name="hora" type="time"></div><div class="field"><label for="nacimiento">Fecha de nacimiento</label><input id="nacimiento" name="nacimiento" type="date"></div></div></section>
+<section class="section"><h2>Geriatría · Primera vez</h2><div class="field"><label for="p">P:</label><textarea id="p" name="p"></textarea></div><div class="subhead">Medicamentos habituales</div><div class="field"><label for="meds">Medicamentos que refiere utilizar habitualmente</label><textarea id="meds" name="meds" placeholder="Registrar el nombre tal como lo refiere el paciente; no asumir dosis ni frecuencia."></textarea></div><p class="hint">La identificación o confirmación del medicamento se revisará posteriormente; este campo no equivale a una prescripción.</p></section>
+<section class="section"><h2>Diagnóstico y motivo de consulta</h2><div class="field"><label for="idx">IDX:</label><textarea id="idx" name="idx"></textarea></div><div class="field"><label for="motivo">Motivo de consulta</label><textarea id="motivo" name="motivo"></textarea></div><div class="field"><label for="pa1">PA: Acude por…</label><textarea id="pa1" name="pa1"></textarea></div></section>
+<section class="section"><h2>AHF · Antecedentes heredofamiliares</h2><div class="grid three">
+<div class="field"><label for="madre_estado">Madre</label><select id="madre_estado" name="madre_estado" data-relative-status="madre"><option value="">Sin especificar</option><option value="Viva">Viva</option><option value="Finada">Finada</option></select><div class="field" data-relative-age="madre" hidden><label for="madre_edad">Edad al fallecer</label><select id="madre_edad" name="madre_edad" data-age-select><option value="">Seleccionar edad</option></select></div></div>
+<div class="field"><label for="padre_estado">Padre</label><select id="padre_estado" name="padre_estado" data-relative-status="padre"><option value="">Sin especificar</option><option value="Vivo">Vivo</option><option value="Finado">Finado</option></select><div class="field" data-relative-age="padre" hidden><label for="padre_edad">Edad al fallecer</label><select id="padre_edad" name="padre_edad" data-age-select><option value="">Seleccionar edad</option></select></div></div>
+<div class="field"><label for="hermanos">Hermanos</label><input id="hermanos" name="hermanos" placeholder="Pendiente: definir registro individual"></div>
+</div></section>
+<section class="section"><h2>APNP · Antecedentes personales no patológicos</h2><nav class="tabs" aria-label="Apartados APNP"><button class="tab" type="button" aria-selected="true" data-tab="habitos">Hábitos y exposiciones</button><button class="tab" type="button" aria-selected="false" data-tab="datos">Datos del paciente</button><button class="tab" type="button" aria-selected="false" data-tab="vacunas">Vacunas</button></nav>
+<div class="tab-panel" data-panel="habitos"><div class="grid"><div class="field"><label>Tabaquismo</label><select name="tabaquismo"><option value="">Sin especificar</option><option>No</option><option>Sí, actual</option><option>Exfumador</option></select></div><div class="field"><label>Tabaquismo pasivo</label><select name="pasivo"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field"><label>Etilismo</label><select name="etilismo"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option>Antecedente</option></select></div><div class="field"><label>Exposición a biomasas</label><select name="biomasas"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field"><label>Toxicomanías</label><select name="toxicomanias"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option>Antecedente</option></select></div></div></div>
+<div class="tab-panel" data-panel="datos" hidden><div class="grid">
+<div class="field"><label>Estado civil</label><select name="estado_civil"><option value="">Seleccionar</option><option>Soltero</option><option>Casado</option><option>Unión libre</option><option>Divorciado</option><option>Viudo</option></select></div>
+<div class="field"><label>Número de hijos</label><select name="hijos" data-number-options="0,20"><option value="">Seleccionar</option></select></div>
+<div class="field"><label>Escolaridad máxima</label><select name="escolaridad"><option value="">Seleccionar</option><option>Educación básica</option><option>Media superior</option><option>Superior</option><option>Posgrado</option></select></div>
+<div class="field"><label>Años de escolaridad</label><select name="anios_escolaridad" data-number-options="0,30"><option value="">Seleccionar</option></select></div>
+<div class="field"><label>Actividad máxima</label><input name="actividad_maxima"></div><div class="field"><label>Situación laboral</label><select name="situacion_laboral"><option value="">Sin especificar</option><option>Trabaja</option><option>Pensionado</option><option>Jubilado</option><option>No trabaja</option></select></div>
+<div class="field"><label>Situación económica</label><input name="economicamente"></div>
+<div class="field"><span class="legend">Domicilio propio con servicios</span><div class="choicebox"><div class="inline"><label class="check"><input type="checkbox" name="domicilio_agua"> Agua</label><label class="check"><input type="checkbox" name="domicilio_luz"> Luz</label><label class="check"><input type="checkbox" name="domicilio_gas"> Gas</label><label class="check"><input type="checkbox" name="domicilio_todos" data-check-all="domicilio"> Todos</label></div></div></div>
+<div class="field"><span class="legend">Vive junto con</span><div class="choicebox"><div class="inline"><label class="check"><input type="checkbox" name="vive_con_esposa"> Esposa</label><label class="check"><input type="checkbox" name="vive_con_hijos"> Hijos</label><label class="check"><input type="checkbox" name="vive_con_padres"> Padres</label><label class="check"><input type="checkbox" name="vive_con_hermanos"> Hermanos</label><label class="check"><input type="checkbox" name="vive_con_solo" data-live-alone> Solo</label><label class="check"><input type="checkbox" name="vive_con_otros"> Otros</label></div></div></div>
+<div class="field"><label>Religión</label><select name="religion" id="religion"><option value="">Seleccionar</option><option>Católico</option><option>Cristiano</option><option>Sin religión</option><option>Otra</option></select><div class="field" id="religionOtraWrap" hidden><label for="religion_otra">¿Cuál?</label><input id="religion_otra" name="religion_otra"></div></div>
+<div class="field"><label>Originario de</label><select name="originaria"><option value="">Seleccionar estado</option><option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option><option>Campeche</option><option>Chiapas</option><option>Chihuahua</option><option>Ciudad de México</option><option>Coahuila</option><option>Colima</option><option>Durango</option><option>Estado de México</option><option>Guanajuato</option><option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option><option>Michoacán</option><option>Morelos</option><option>Nayarit</option><option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option><option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option><option>Sinaloa</option><option>Sonora</option><option>Tabasco</option><option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option><option>Yucatán</option><option>Zacatecas</option></select></div>
+<div class="field"><label>Residente de</label><input name="residente" value="Ensenada"></div>
+</div></div>
+<div class="tab-panel" data-panel="vacunas" hidden><div class="grid"><div class="field"><label>Influenza</label><select name="vac_influenza"><option value="">Sin especificar</option><option>Aplicada</option><option>No aplicada</option><option>Desconoce</option></select></div><div class="field"><label>COVID</label><select name="vac_covid"><option value="">Sin especificar</option><option>Aplicada</option><option>No aplicada</option><option>Desconoce</option></select></div><div class="field"><label>Neumococo</label><select name="vac_neumococo"><option value="">Sin especificar</option><option>Aplicada</option><option>No aplicada</option><option>Desconoce</option></select></div><div class="field"><label>Tétanos</label><select name="vac_tetanos"><option value="">Sin especificar</option><option>Aplicada</option><option>No aplicada</option><option>Desconoce</option></select></div></div></div>
+<nav class="tabs apnp-bottom-tabs" aria-label="Navegación APNP inferior">
+<button class="tab" type="button" aria-selected="true" data-tab="habitos">Hábitos y exposiciones</button>
+<button class="tab" type="button" aria-selected="false" data-tab="datos">Datos del paciente</button>
+<button class="tab" type="button" aria-selected="false" data-tab="vacunas">Vacunas</button>
+</nav>
+</section>
+<section class="section"><h2>APP · Antecedentes personales patológicos</h2><div class="grid"><div class="field"><label>Crónico-degenerativas</label><textarea name="app_cronicas"></textarea></div><div class="field"><label>Qx · Quirúrgicos</label><textarea name="app_qx"></textarea></div><div class="field"><label>Fx · Fracturas</label><textarea name="app_fx"></textarea></div><div class="field"><label>Hospitalizaciones</label><textarea name="app_hosp"></textarea></div><div class="field"><label>Transfusiones</label><textarea name="app_trans"></textarea></div><div class="field"><label>Alergias</label><textarea name="app_alergias"></textarea></div></div></section>
+<section class="section"><h2>Funcionalidad</h2>
+<div class="subhead">Sueño</div><div class="grid"><div class="field"><label>Duerme desde las</label><input name="sueno_desde" type="time"></div><div class="field"><label>Nicturia: número de ocasiones</label><select name="nicturia" data-number-options="0,10"><option value="">Seleccionar</option></select></div><div class="field"><label>Hasta las</label><input name="sueno_hasta" type="time"></div><div class="field"><label>Siestas durante el día</label><select name="siestas" data-number-options="0,10"><option value="">Seleccionar</option></select></div></div><div class="inline choicebox"><label class="check"><input type="checkbox" name="conciliar"> Sin dificultad para conciliar el sueño</label><label class="check"><input type="checkbox" name="reconciliar"> Sin dificultad para reconciliar el sueño</label><label class="check"><input type="checkbox" name="descansado"> Se refiere descansado al despertar</label></div>
+<div class="subhead">Ánimo</div><div class="choicebox"><label class="check"><input type="checkbox" name="animo_bueno"> Buen estado de ánimo</label><label class="check"><input type="checkbox" name="sin_apaticos"> Sin síntomas apáticos</label><label class="check"><input type="checkbox" name="sin_melancolicos"> Sin síntomas melancólicos</label><label class="check"><input type="checkbox" name="sin_ansiosos"> Sin síntomas ansiosos</label><div class="field" style="margin-top:9px"><label>Observaciones</label><textarea name="animo_obs"></textarea></div></div>
+<div class="subhead">Actividades recreativas</div><div class="field"><label>Realiza las siguientes actividades recreativas, las cuales refiere disfruta</label><textarea name="recreativas"></textarea></div>
+<div class="subhead">Socialización</div><div class="field"><label>Convive diariamente con</label><textarea name="socializacion"></textarea></div>
+<div class="subhead">Alimentación</div><div class="grid"><div class="field"><label>Comidas al día</label><select name="comidas_dia" data-number-options="0,10"><option value="">Seleccionar</option><option value="3" selected>3</option></select></div><div class="field"><label>Colaciones al día</label><select name="colaciones" data-number-options="0,10"><option value="">Seleccionar</option><option value="2" selected>2</option></select></div><div class="field"><label for="platillo">Porcentaje del platillo consumido</label><div class="range-wrap"><input id="platillo" name="platillo" type="range" min="0" max="100" step="5" value="100"><output id="platilloValue" for="platillo">100%</output></div></div><div class="field"><label>Ingesta de líquidos</label><input name="liquidos"></div><div class="field"><label>Agua potable</label><input name="agua"></div><div class="field"><label>Café</label><input name="cafe"></div></div><div class="inline choicebox"><label class="check"><input type="checkbox" name="apetito"> Buen apetito</label><label class="check"><input type="checkbox" name="sin_perdida_peso"> Sin pérdida de peso</label><label class="check"><input type="checkbox" name="edentula"> Edéntula parcial</label><label class="check"><input type="checkbox" name="sin_deglucion"> Sin trastornos de la deglución</label></div><div class="subhead">Frecuencia semanal de consumo</div><div class="grid three" id="foodFields"></div>
+<div class="subhead">Actividad física</div><div class="choicebox inline"><label class="check"><input type="checkbox" name="rutina_ejercicio"> Mantiene rutina de ejercicio</label><label class="check"><input type="checkbox" name="caminata"> Mantiene caminata diaria</label><label class="check"><input type="checkbox" name="tareas_hogar"> Realiza tareas del hogar</label></div>
+<div class="subhead">Aferentación</div><div class="two-col"><div class="choicebox"><strong>Agudeza visual</strong><div class="field"><label>Descripción</label><input name="agudeza_visual"></div><label class="check"><input type="checkbox" name="visual_conservada"> Agudeza visual conservada</label><label class="check"><input type="checkbox" name="lente"> Sin uso de lente corrector</label></div><div class="choicebox"><strong>Agudeza auditiva</strong><div class="field"><label>Descripción</label><input name="agudeza_auditiva"></div><label class="check"><input type="checkbox" name="auditiva_conservada"> Agudeza auditiva conservada</label><label class="check"><input type="checkbox" name="auxiliar_auditivo"> Sin uso de auxiliar auditivo</label></div></div>
+<div class="subhead">Excretas</div><div class="two-col"><div class="field"><label>Evacuaciones / síntomas evacuatorios</label><textarea name="evacuaciones" placeholder="Sin síntomas evacuatorios; cada 24 horas, sin esfuerzo…"></textarea></div><div class="field"><label>Síntomas urinarios</label><textarea name="urinarios" placeholder="Sin síntomas urinarios; niega incontinencia…"></textarea></div></div>
+<div class="subhead">Higiene</div><div class="choicebox inline"><label class="check"><input type="checkbox" name="bano_diario"> Baño diario</label><label class="check"><input type="checkbox" name="aseo_dental"> Aseo dental cada 24 horas</label></div>
+<div class="subhead">Memoria</div><div class="field"><label>Olvidos / observaciones de memoria</label><textarea name="memoria"></textarea></div>
+<div class="subhead">Crónico-degenerativos · Automonitoreo y seguimiento</div><div class="two-col"><div class="choicebox"><strong>Toma de glucosa</strong><div class="grid"><div class="field"><label>Glucosa promedio</label><input name="glucosa_prom"></div><div class="field"><label>Glucosa mínima</label><input name="glucosa_min"></div><div class="field"><label>Glucosa máxima</label><input name="glucosa_max"></div></div></div><div class="choicebox"><strong>Toma de tensión arterial</strong><div class="grid"><div class="field"><label>TA promedio</label><input name="ta_prom"></div><div class="field"><label>TAS máxima</label><input name="tas_max"></div><div class="field"><label>TAS mínima</label><input name="tas_min"></div><div class="field"><label>TAD máxima</label><input name="tad_max"></div><div class="field"><label>TAD mínima</label><input name="tad_min"></div></div></div></div><div class="grid"><div class="field"><label>Control con médico / seguimiento con</label><input name="seguimiento"></div><div class="field"><label>Cada cuántos meses</label><input name="seguimiento_meses" type="number" min="0"></div></div>
+</section>
+<section class="section"><h2>PA · Padecimiento actual</h2><div class="field"><label>PA:</label><textarea name="pa2"></textarea></div></section>
+<section class="section"><h2>EF · Exploración física</h2><div class="grid three"><div class="field"><label>TA</label><input name="ef_ta"></div><div class="field"><label>FC</label><input name="ef_fc"></div><div class="field"><label>FR</label><input name="ef_fr"></div><div class="field"><label>Temperatura</label><input name="ef_t"></div><div class="field"><label>SpO₂</label><input name="ef_spo2"></div></div><div class="subhead">Exploración por sistemas</div><div class="field"><label>Descripción de exploración física</label><textarea name="ef_descripcion" rows="8" placeholder="Consciente, orientada, sin datos de focalización, pupilas isocóricas e isorreactivas, mucosas hidratadas, cuello cilíndrico sin adenomegalias, tórax normolíneo y normodinámico, campos pulmonares aireados, precordio rítmico sin agregados, abdomen blando, depresible, no doloroso a la palpación, sin datos de irritación peritoneal, no se palpan visceromegalias o tumoraciones, extremidades íntegras, hipotróficas, sin limitantes funcionales, llenado capilar 2 segundos."></textarea></div></section>
+<div class="footer">Dra. Ana Cecilia Enriquez Olvera · Geriatría, Universidad de Monterrey<br>Dr. Jesús Pineda Romo · Geriatría, Universidad de Monterrey</div>
+</article>
+<div class="actions form-actions-bottom" aria-label="Acciones del formulario">
+  <button class="btn" type="reset" form="clinicalForm">Limpiar formulario</button>
+  <button class="btn" type="button" data-fill-test>Cargar respuestas de prueba</button>
+  <button class="btn primary" type="button" onclick="window.print()">Vista previa / Generar PDF</button>
+</div>
+</form><article id="clinicalReport" class="clinical-report" aria-hidden="true"></article></main>
+<script>
+const foods=['Huevo','Carne','Leguminosas','Lácteos','Frutas','Verduras','Cereales','Harinas'];
+// Fecha y hora locales: se proponen automáticamente, pero permanecen editables.
+function setInitialDateTime(){
+  const now=new Date();
+  const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString();
+  const dateField=document.querySelector('#fecha');
+  const timeField=document.querySelector('#hora');
+  if(dateField && !dateField.value) dateField.value=localDate.slice(0,10);
+  if(timeField && !timeField.value) timeField.value=localDate.slice(11,16);
+}
+setInitialDateTime();
+// Selectores numéricos sin captura libre.
+document.querySelectorAll('[data-number-options]').forEach(select=>{
+  const [min,max]=select.dataset.numberOptions.split(',').map(Number);
+  for(let n=min;n<=max;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);select.append(opt);}
+});
+
+// "Solo" es excluyente frente a las demás opciones de convivencia.
+const liveAlone=document.querySelector('[data-live-alone]');
+const liveWithNames=['vive_con_esposa','vive_con_hijos','vive_con_padres','vive_con_hermanos','vive_con_otros'];
+liveAlone?.addEventListener('change',()=>{
+  if(liveAlone.checked) liveWithNames.forEach(name=>{document.querySelector(`[name="${name}"]`).checked=false;});
+});
+liveWithNames.forEach(name=>document.querySelector(`[name="${name}"]`)?.addEventListener('change',()=>{
+  if(document.querySelector(`[name="${name}"]`).checked && liveAlone) liveAlone.checked=false;
+}));
+
+// El control deslizante muestra inmediatamente el porcentaje seleccionado.
+const platillo=document.querySelector('#platillo');
+const platilloValue=document.querySelector('#platilloValue');
+platillo?.addEventListener('input',()=>{platilloValue.textContent=`${platillo.value}%`;});
+
+
+// Mantener los valores iniciales de alimentación después de crear las opciones.
+document.querySelector('[name="comidas_dia"]').value='3';
+document.querySelector('[name="colaciones"]').value='2';
+// Edad al fallecer: solo aparece cuando se selecciona el estado correspondiente.
+document.querySelectorAll('[data-age-select]').forEach(select=>{
+  for(let n=0;n<=120;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);select.append(opt);}
+});
+document.querySelectorAll('[data-relative-status]').forEach(select=>select.addEventListener('change',()=>{
+  const key=select.dataset.relativeStatus;
+  const deceased=select.value==='Finada'||select.value==='Finado';
+  const wrap=document.querySelector(`[data-relative-age="${key}"]`);
+  wrap.hidden=!deceased;
+  if(!deceased) wrap.querySelector('select').value='';
+}));
+// Selección rápida de todos los servicios del domicilio.
+const homeChecks=['domicilio_agua','domicilio_luz','domicilio_gas'];
+const allHome=document.querySelector('[data-check-all="domicilio"]');
+allHome?.addEventListener('change',()=>homeChecks.forEach(name=>{document.querySelector(`[name="${name}"]`).checked=allHome.checked;}));
+homeChecks.forEach(name=>document.querySelector(`[name="${name}"]`)?.addEventListener('change',()=>{allHome.checked=homeChecks.every(n=>document.querySelector(`[name="${n}"]`).checked);}));
+const religion=document.querySelector('#religion');
+religion?.addEventListener('change',()=>{const wrap=document.querySelector('#religionOtraWrap');wrap.hidden=religion.value!=='Otra';if(wrap.hidden)document.querySelector('#religion_otra').value='';});
+
+document.getElementById('foodFields').innerHTML=foods.map((f,i)=>`<fieldset class="field food-frequency"><legend>${f} · veces por semana</legend><div class="number-buttons">${Array.from({length:8},(_,n)=>`<label class="number-option"><input type="radio" name="food_${f.toLowerCase()}" value="${n}"><span>${n}</span></label>`).join('')}</div></fieldset>`).join('');
+
+// Al elegir una frecuencia, colorear también todos los números anteriores.
+const foodFields=document.getElementById('foodFields');
+function updateFrequencyScale(group){
+  const selected=group.querySelector('input[type="radio"]:checked');
+  const value=selected ? Number(selected.value) : -1;
+  group.querySelectorAll('.number-option').forEach(option=>{
+    const optionValue=Number(option.querySelector('input').value);
+    option.classList.toggle('is-filled', value>=0 && optionValue<=value);
+  });
+}
+foodFields.addEventListener('change',event=>{
+  if(event.target.matches('.food-frequency input[type="radio"]')){
+    updateFrequencyScale(event.target.closest('.food-frequency'));
+  }
+});
+document.querySelectorAll('.food-frequency').forEach(updateFrequencyScale);
+
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===btn.dataset.tab)));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==btn.dataset.tab);
+  if(btn.closest('.apnp-bottom-tabs')){
+    document.querySelector('#clinicalForm .section:has(.apnp-bottom-tabs)').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}));
+
+
+// Generador de nota: conserva la jerarquía clínica y agrupa las preguntas por apartado.
+const $ = (sel, root=document) => root.querySelector(sel);
+const form = $('#clinicalForm');
+const esc = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const testValues = new Map();
+let testCounter = 0;
+
+function labelFor(el) {
+  if (el instanceof RadioNodeList) {
+    const first = el[0];
+    return first?.closest('fieldset')?.querySelector('legend')?.textContent.trim() || first?.name || 'Pregunta';
+  }
+  const label = el.closest('.field')?.querySelector('label');
+  if (label) return label.textContent.trim();
+  return el.closest('label')?.textContent.trim() || el.name || el.id || 'Pregunta';
+}
+function valueFor(el) {
+  if (testValues.has(el.name)) return testValues.get(el.name);
+  if (el instanceof RadioNodeList) return el.value || '';
+  if (el.type === 'checkbox') return el.checked ? labelFor(el) : '';
+  if (el.tagName === 'SELECT') return el.selectedIndex > 0 ? el.options[el.selectedIndex].text.trim() : '';
+  return (el.value || '').trim();
+}
+function itemFor(name) {
+  const el = form.elements.namedItem(name);
+  if (!el) return '';
+  const value = valueFor(el);
+  if (!value) return '';
+  const label = labelFor(el);
+  return `<div class="report-item"><span class="report-label">${esc(label)}</span><span class="report-value">${esc(value)}</span></div>`;
+}
+function group(title, names) {
+  const items = names.map(itemFor).filter(Boolean);
+  return items.length ? `<div class="report-group"><h3>${esc(title)}</h3>${items.join('')}</div>` : '';
+}
+function section(title, body) {
+  return body ? `<section class="report-section"><h2>${esc(title)}</h2>${body}</section>` : '';
+}
+function checkboxGroup(title, names) {
+  const items = names.map(name => {
+    const el = form.elements.namedItem(name);
+    if (!el) return '';
+    const val = valueFor(el);
+    return val ? `<li>${esc(val)}</li>` : '';
+  }).filter(Boolean);
+  return items.length ? `<div class="report-group"><h3>${esc(title)}</h3><ul class="report-bullets">${items.join('')}</ul></div>` : '';
+}
+function renderReport() {
+  let html = `<header class="report-header">
+    <h1>NOTA MÉDICA · GERIATRÍA</h1>
+    <p>Dra. Ana Cecilia Enriquez Olvera · Dr. Jesús Pineda Romo</p>
+    <p>Universidad de Monterrey · Certificados por el Consejo Mexicano de Geriatría</p>
+    <p>Álvaro Obregón y Calle 11 No. 1094, Zona Centro · Ensenada, Baja California, México · C.P. 22800</p>
+  </header>`;
+
+  const ident = ['nombre','expediente','fecha','hora','nacimiento'].map(itemFor).filter(Boolean).join('');
+  html += `<div class="report-ident">${ident}</div>`;
+
+  html += section('Geriatría · Primera vez',
+    group('P', ['p']) + group('Medicamentos habituales', ['meds']));
+  html += section('Diagnóstico y motivo de consulta',
+    group('Impresión diagnóstica', ['idx']) +
+    group('Motivo de consulta', ['motivo']) +
+    group('Padecimiento referido al acudir', ['pa1']));
+  html += section('AHF · Antecedentes heredofamiliares',
+    group('Antecedentes familiares', ['madre_estado','madre_edad','padre_estado','padre_edad','hermanos']));
+
+  let apnp = '';
+  apnp += group('Hábitos y exposiciones', ['tabaquismo','pasivo','etilismo','biomasas','toxicomanias']);
+  apnp += group('Datos del paciente', ['estado_civil','hijos','escolaridad','anios_escolaridad','actividad_maxima','situacion_laboral','economicamente','religion','religion_otra','originaria','residente']);
+  apnp += checkboxGroup('Servicios del domicilio', ['domicilio_agua','domicilio_luz','domicilio_gas']);
+  apnp += checkboxGroup('Personas con quienes vive', ['vive_con_esposa','vive_con_hijos','vive_con_padres','vive_con_hermanos','vive_con_solo','vive_con_otros']);
+  apnp += group('Vacunas', ['vac_influenza','vac_covid','vac_neumococo','vac_tetanos']);
+  html += section('APNP · Antecedentes personales no patológicos', apnp);
+
+  html += section('APP · Antecedentes personales patológicos',
+    group('Antecedentes', ['app_cronicas','app_qx','app_fx','app_hosp','app_trans','app_alergias']));
+
+  let fn = '';
+  fn += group('Sueño', ['sueno_desde','nicturia','sueno_hasta','siestas']);
+  fn += checkboxGroup('Sueño · Hallazgos', ['conciliar','reconciliar','descansado']);
+  fn += group('Ánimo', ['animo_obs']);
+  fn += checkboxGroup('Ánimo · Hallazgos', ['animo_bueno','sin_apaticos','sin_melancolicos','sin_ansiosos']);
+  fn += group('Actividades recreativas', ['recreativas']);
+  fn += group('Socialización', ['socializacion']);
+  fn += group('Alimentación', ['comidas_dia','colaciones','platillo','liquidos','agua','cafe']);
+  fn += checkboxGroup('Alimentación · Hallazgos', ['apetito','sin_perdida_peso','edentula','sin_deglucion']);
+  fn += group('Frecuencia semanal de consumo', ['food_huevo','food_carne','food_leguminosas','food_lácteos','food_frutas','food_verduras','food_cereales','food_harinas']);
+  fn += checkboxGroup('Actividad física', ['rutina_ejercicio','caminata','tareas_hogar']);
+  fn += group('Aferentación · Agudeza visual', ['agudeza_visual']);
+  fn += checkboxGroup('Aferentación · Visión', ['visual_conservada','lente']);
+  fn += group('Aferentación · Agudeza auditiva', ['agudeza_auditiva']);
+  fn += checkboxGroup('Aferentación · Audición', ['auditiva_conservada','auxiliar_auditivo']);
+  fn += group('Excretas', ['evacuaciones','urinarios']);
+  fn += checkboxGroup('Higiene', ['bano_diario','aseo_dental']);
+  fn += group('Memoria', ['memoria']);
+  fn += group('Crónico-degenerativos · Automonitoreo de glucosa', ['glucosa_prom','glucosa_min','glucosa_max']);
+  fn += group('Crónico-degenerativos · Tensión arterial', ['ta_prom','tas_max','tas_min','tad_max','tad_min']);
+  fn += group('Seguimiento médico', ['seguimiento','seguimiento_meses']);
+  html += section('Funcionalidad', fn);
+
+  html += section('PA · Padecimiento actual', group('Padecimiento actual', ['pa2']));
+  html += section('EF · Exploración física',
+    group('Signos vitales', ['ef_ta','ef_fc','ef_fr','ef_t','ef_spo2']) +
+    group('Exploración por sistemas', ['ef_descripcion']));
+
+  html += `<footer class="report-footer">Dra. Ana Cecilia Enriquez Olvera · Geriatría, Universidad de Monterrey<br>Dr. Jesús Pineda Romo · Geriatría, Universidad de Monterrey</footer>`;
+  $('#clinicalReport').innerHTML = html;
+}
+
+// Rellena cada pregunta/campo con una respuesta secuencial para pruebas.
+// Las respuestas son temporales y no modifican el formulario clínico ni representan datos reales.
+function fillTestData() {
+  testValues.clear();
+  testCounter = 0;
+  const controls = [...form.querySelectorAll('input:not([type=button]):not([type=reset]), textarea, select')];
+  for (const el of controls) {
+    if (!el.name || el.type === 'hidden') continue;
+    testCounter += 1;
+    testValues.set(el.name, `respuesta ${testCounter}`);
+  }
+  renderReport();
+  alert(`Se asignaron ${testCounter} respuestas de prueba secuenciales. Al generar el PDF aparecerán como “respuesta 1”, “respuesta 2”, etc.`);
+}
+document.querySelectorAll('#fillTest, [data-fill-test]').forEach(btn=>btn.addEventListener('click', fillTestData));
+form.addEventListener('reset',()=>{ testValues.clear(); testCounter=0; setTimeout(setInitialDateTime,0); });
+window.addEventListener('beforeprint',renderReport);
+// También prepara el documento al pulsar el botón, para que la vista previa esté actualizada.
+
+</script></body></html>
