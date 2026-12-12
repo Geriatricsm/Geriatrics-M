@@ -64,7 +64,7 @@
 .range-wrap input[type="range"]{flex:1;min-width:0;accent-color:var(--accent,#476b62)}
 .range-wrap output{font-weight:700;min-width:3.5em;text-align:right}
 .food-frequency{border:0;padding:0;margin:0;min-width:0}
-.food-frequency legend{font-weight:600;margin-bottom:8px}
+.food-frequency legend{font-weight:600;margin-bottom:8px}\n.relative-card h3{margin:0 0 10px;font-size:1rem;color:var(--accent)}.relative-card .subhead{margin-top:12px}.relative-card .grid{gap:9px}.sibling-card{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}.sibling-card h3{margin:0 0 10px;font-size:1rem;color:var(--accent)}.sibling-card .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.btn.small{padding:6px 10px;font-size:.82rem}
 .number-buttons{display:flex;flex-wrap:wrap;gap:5px}
 .number-option{cursor:pointer}
 .number-option input{position:absolute;opacity:0;pointer-events:none}
@@ -83,11 +83,34 @@
 <section class="section"><h2>Identificación</h2><div class="grid"><div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre"></div><div class="field"><label for="expediente">Expediente</label><input id="expediente" name="expediente"></div><div class="field"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date"></div><div class="field"><label for="hora">Hora</label><input id="hora" name="hora" type="time"></div><div class="field"><label for="nacimiento">Fecha de nacimiento</label><input id="nacimiento" name="nacimiento" type="date"></div></div></section>
 <section class="section"><h2>Geriatría · Primera vez</h2><div class="field"><label for="p">P:</label><textarea id="p" name="p"></textarea></div><div class="subhead">Medicamentos habituales</div><div class="field"><label for="meds">Medicamentos que refiere utilizar habitualmente</label><textarea id="meds" name="meds" placeholder="Registrar el nombre tal como lo refiere el paciente; no asumir dosis ni frecuencia."></textarea></div><p class="hint">La identificación o confirmación del medicamento se revisará posteriormente; este campo no equivale a una prescripción.</p></section>
 <section class="section"><h2>Diagnóstico y motivo de consulta</h2><div class="field"><label for="idx">IDX:</label><textarea id="idx" name="idx"></textarea></div><div class="field"><label for="motivo">Motivo de consulta</label><textarea id="motivo" name="motivo"></textarea></div><div class="field"><label for="pa1">PA: Acude por…</label><textarea id="pa1" name="pa1"></textarea></div></section>
-<section class="section"><h2>AHF · Antecedentes heredofamiliares</h2><div class="grid three">
-<div class="field"><label for="madre_estado">Madre</label><select id="madre_estado" name="madre_estado" data-relative-status="madre"><option value="">Sin especificar</option><option value="Viva">Viva</option><option value="Finada">Finada</option></select><div class="field" data-relative-age="madre" hidden><label for="madre_edad">Edad al fallecer</label><select id="madre_edad" name="madre_edad" data-age-select><option value="">Seleccionar edad</option></select></div></div>
-<div class="field"><label for="padre_estado">Padre</label><select id="padre_estado" name="padre_estado" data-relative-status="padre"><option value="">Sin especificar</option><option value="Vivo">Vivo</option><option value="Finado">Finado</option></select><div class="field" data-relative-age="padre" hidden><label for="padre_edad">Edad al fallecer</label><select id="padre_edad" name="padre_edad" data-age-select><option value="">Seleccionar edad</option></select></div></div>
-<div class="field"><label for="hermanos">Hermanos</label><input id="hermanos" name="hermanos" placeholder="Pendiente: definir registro individual"></div>
-</div></section>
+<section class="section"><h2>AHF · Antecedentes heredofamiliares</h2>
+<div class="two-col">
+<div class="choicebox relative-card"><h3>Madre</h3>
+<div class="field"><label for="madre_estado">Estado</label><select id="madre_estado" name="madre_estado" data-relative-status="madre"><option value="">Sin especificar</option><option value="Viva">Viva</option><option value="Finada">Finada</option></select></div>
+<div class="field" data-relative-age="madre" hidden><label for="madre_edad">Edad al fallecer</label><select id="madre_edad" name="madre_edad" data-age-select><option value="">Seleccionar edad</option></select></div>
+<div class="subhead">Antecedentes</div><div class="grid">
+<div class="field"><label for="madre_dm2">Diabetes mellitus tipo 2</label><select id="madre_dm2" name="madre_dm2" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="madre_hta">Hipertensión arterial sistémica</label><select id="madre_hta" name="madre_hta" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="madre_demencia">Demencia</label><select id="madre_demencia" name="madre_demencia" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="madre_cancer">Cáncer</label><select id="madre_cancer" name="madre_cancer" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="madre_fx_cadera">Fractura de cadera</label><select id="madre_fx_cadera" name="madre_fx_cadera" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+</div></div>
+<div class="choicebox relative-card"><h3>Padre</h3>
+<div class="field"><label for="padre_estado">Estado</label><select id="padre_estado" name="padre_estado" data-relative-status="padre"><option value="">Sin especificar</option><option value="Vivo">Vivo</option><option value="Finado">Finado</option></select></div>
+<div class="field" data-relative-age="padre" hidden><label for="padre_edad">Edad al fallecer</label><select id="padre_edad" name="padre_edad" data-age-select><option value="">Seleccionar edad</option></select></div>
+<div class="subhead">Antecedentes</div><div class="grid">
+<div class="field"><label for="padre_dm2">Diabetes mellitus tipo 2</label><select id="padre_dm2" name="padre_dm2" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="padre_hta">Hipertensión arterial sistémica</label><select id="padre_hta" name="padre_hta" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="padre_demencia">Demencia</label><select id="padre_demencia" name="padre_demencia" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="padre_cancer">Cáncer</label><select id="padre_cancer" name="padre_cancer" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+<div class="field"><label for="padre_fx_cadera">Fractura de cadera</label><select id="padre_fx_cadera" name="padre_fx_cadera" data-family-history><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>
+</div></div>
+</div>
+<div class="subhead">Hermanos</div><p class="hint">Puedes registrar hasta dos hermanos. Cada registro incluye estado y los mismos antecedentes familiares.</p>
+<div id="siblingsContainer" class="grid"></div>
+<button class="btn" type="button" id="addSibling">+ Añadir hermano</button>
+<p class="hint" id="siblingsLimit" aria-live="polite">0 de 2 hermanos registrados.</p>
+</section>
 <section class="section"><h2>APNP · Antecedentes personales no patológicos</h2><nav class="tabs" aria-label="Apartados APNP"><button class="tab" type="button" aria-selected="true" data-tab="habitos">Hábitos y exposiciones</button><button class="tab" type="button" aria-selected="false" data-tab="datos">Datos del paciente</button><button class="tab" type="button" aria-selected="false" data-tab="vacunas">Vacunas</button></nav>
 <div class="tab-panel" data-panel="habitos"><div class="grid"><div class="field"><label>Tabaquismo</label><select name="tabaquismo"><option value="">Sin especificar</option><option>No</option><option>Sí, actual</option><option>Exfumador</option></select></div><div class="field"><label>Tabaquismo pasivo</label><select name="pasivo"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field"><label>Etilismo</label><select name="etilismo"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option>Antecedente</option></select></div><div class="field"><label>Exposición a biomasas</label><select name="biomasas"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field"><label>Toxicomanías</label><select name="toxicomanias"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option>Antecedente</option></select></div></div></div>
 <div class="tab-panel" data-panel="datos" hidden><div class="grid">
@@ -182,6 +205,59 @@ document.querySelectorAll('[data-relative-status]').forEach(select=>select.addEv
   wrap.hidden=!deceased;
   if(!deceased) wrap.querySelector('select').value='';
 }));
+
+const siblingFields = [
+  ['dm2','Diabetes mellitus tipo 2'],
+  ['hta','Hipertensión arterial sistémica'],
+  ['demencia','Demencia'],
+  ['cancer','Cáncer'],
+  ['fx_cadera','Fractura de cadera']
+];
+let siblingCount = 0;
+const siblingsContainer = document.querySelector('#siblingsContainer');
+const addSiblingButton = document.querySelector('#addSibling');
+const siblingsLimit = document.querySelector('#siblingsLimit');
+
+function updateSiblingControls(){
+  siblingsLimit.textContent = `${siblingCount} de 2 hermanos registrados.`;
+  addSiblingButton.disabled = siblingCount >= 2;
+  addSiblingButton.textContent = siblingCount >= 2 ? 'Límite de hermanos alcanzado' : '+ Añadir hermano';
+}
+function addSibling(){
+  if(siblingCount >= 2) return;
+  siblingCount += 1;
+  const n = siblingCount;
+  const card = document.createElement('div');
+  card.className = 'sibling-card';
+  card.dataset.sibling = String(n);
+  card.innerHTML = `<div class="card-top"><h3>Hermano ${n}</h3><button class="btn small" type="button" data-remove-sibling="${n}">Quitar</button></div>
+    <div class="field"><label for="hermano_${n}_estado">Estado</label><select id="hermano_${n}_estado" name="hermano_${n}_estado"><option value="">Sin especificar</option><option>Vivo</option><option>Finado</option></select></div>
+    <div class="subhead">Antecedentes</div><div class="grid">${siblingFields.map(([key,label])=>`<div class="field"><label for="hermano_${n}_${key}">${label}</label><select id="hermano_${n}_${key}" name="hermano_${n}_${key}"><option value="">Sin especificar</option><option>Sí</option><option>No</option><option>Desconoce</option></select></div>`).join('')}</div>`;
+  siblingsContainer.append(card);
+  updateSiblingControls();
+}
+siblingsContainer.addEventListener('click',event=>{
+  const button = event.target.closest('[data-remove-sibling]');
+  if(!button) return;
+  button.closest('[data-sibling]').remove();
+  siblingCount = siblingsContainer.querySelectorAll('[data-sibling]').length;
+  // Renumber remaining cards and their field names so PDF labels and stored keys stay contiguous.
+  [...siblingsContainer.querySelectorAll('[data-sibling]')].forEach((card,index)=>{
+    const n=index+1;
+    card.dataset.sibling=String(n);
+    card.querySelector('h3').textContent=`Hermano ${n}`;
+    card.querySelector('[data-remove-sibling]').dataset.removeSibling=String(n);
+    card.querySelectorAll('input,select,label').forEach(el=>{
+      if(el.name) el.name=el.name.replace(/hermano_\\d+_/g,`hermano_${n}_`);
+      if(el.id) el.id=el.id.replace(/hermano_\\d+_/g,`hermano_${n}_`);
+      if(el.htmlFor) el.htmlFor=el.htmlFor.replace(/hermano_\\d+_/g,`hermano_${n}_`);
+    });
+  });
+  updateSiblingControls();
+});
+addSiblingButton.addEventListener('click',addSibling);
+updateSiblingControls();
+
 // Selección rápida de todos los servicios del domicilio.
 const homeChecks=['domicilio_agua','domicilio_luz','domicilio_gas'];
 const allHome=document.querySelector('[data-check-all="domicilio"]');
@@ -283,7 +359,12 @@ function renderReport() {
     group('Motivo de consulta', ['motivo']) +
     group('Padecimiento referido al acudir', ['pa1']));
   html += section('AHF · Antecedentes heredofamiliares',
-    group('Antecedentes familiares', ['madre_estado','madre_edad','padre_estado','padre_edad','hermanos']));
+    group('Madre', ['madre_estado','madre_edad','madre_dm2','madre_hta','madre_demencia','madre_cancer','madre_fx_cadera']) +
+    group('Padre', ['padre_estado','padre_edad','padre_dm2','padre_hta','padre_demencia','padre_cancer','padre_fx_cadera']) +
+    [...siblingsContainer.querySelectorAll('[data-sibling]')].map((card,index)=>{
+      const n=index+1;
+      return group(`Hermano ${n}`, [`hermano_${n}_estado`,`hermano_${n}_dm2`,`hermano_${n}_hta`,`hermano_${n}_demencia`,`hermano_${n}_cancer`,`hermano_${n}_fx_cadera`]);
+    }).join(''));
 
   let apnp = '';
   apnp += group('Hábitos y exposiciones', ['tabaquismo','pasivo','etilismo','biomasas','toxicomanias']);
