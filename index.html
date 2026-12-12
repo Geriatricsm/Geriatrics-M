@@ -273,8 +273,6 @@ function updateBiomass() {
 }
 $('#biomasas').addEventListener('change',updateBiomass);
 ['#biomasa_horas','#biomasa_anios'].forEach(sel=>$(sel).addEventListener('change',updateBiomass));
-populateNumericSelect($('#biomasa_horas'),0,24);
-populateNumericSelect($('#biomasa_anios'),0,120);
 updateTobacco(); updateAlcohol(); updateBiomass();
 
 // "Solo" es excluyente frente a las demás opciones de convivencia.
@@ -474,7 +472,7 @@ function renderReport() {
     const start=$('#tab_inicio').value, cigs=$('#tab_cigarros').value, end=$('#tabaquismo').value==='Exfumador'?$('#tab_cese').value:currentAge();
     if(start!==''&&cigs!==''&&end!==null&&end!==''&&Number(end)>=Number(start)) {
       const duration=Number(end)-Number(start), packs=duration*Number(cigs)/20;
-      apnp += group('Índice tabáquico',[]) + `<div class="report-group"><h3>Índice tabáquico</h3><div class="report-item"><span class="report-label">Cálculo</span><span class="report-value">${esc(`${duration} años × ${cigs} cigarros/día ÷ 20 = ${packs.toFixed(2)} paquetes-año`)}</span></div></div>`;
+      apnp += `<div class="report-group"><h3>Índice tabáquico</h3><div class="report-item"><span class="report-label">Cálculo</span><span class="report-value">${esc(`${duration} años × ${cigs} cigarros/día ÷ 20 = ${packs.toFixed(2)} paquetes-año`)}</span></div></div>`;
     }
   }
   if($('#tabaquismo').value==='No') apnp += group('Tabaquismo pasivo',['pasivo','pasivo_anios']);
