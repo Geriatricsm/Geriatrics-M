@@ -72,6 +72,8 @@
 .number-option.is-filled span{background:var(--accent,#476b62);color:#fff;border-color:var(--accent,#476b62)}
 .number-option input:checked+span{outline:2px solid var(--accent,#476b62);outline-offset:2px}
 .number-option input:focus-visible+span{outline:2px solid #222;outline-offset:2px}
+.calc-output{display:block;border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:10px 11px;min-height:42px;font-weight:650}
+#clinicalForm [hidden]{display:none!important}
 
 </style>
 </head>
@@ -112,7 +114,32 @@
 <p class="hint" id="siblingsLimit" aria-live="polite">0 de 2 hermanos registrados.</p>
 </section>
 <section class="section"><h2>APNP · Antecedentes personales no patológicos</h2><nav class="tabs" aria-label="Apartados APNP"><button class="tab" type="button" aria-selected="true" data-tab="habitos">Hábitos y exposiciones</button><button class="tab" type="button" aria-selected="false" data-tab="datos">Datos del paciente</button><button class="tab" type="button" aria-selected="false" data-tab="vacunas">Vacunas</button></nav>
-<div class="tab-panel" data-panel="habitos"><div class="grid"><div class="field"><label>Tabaquismo</label><select name="tabaquismo"><option value="">Sin especificar</option><option>No</option><option>Sí, actual</option><option>Exfumador</option></select></div><div class="field"><label>Tabaquismo pasivo</label><select name="pasivo"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field"><label>Etilismo</label><select name="etilismo"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option>Antecedente</option></select></div><div class="field"><label>Exposición a biomasas</label><select name="biomasas"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field"><label>Toxicomanías</label><select name="toxicomanias"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option>Antecedente</option></select></div></div></div>
+<div class="tab-panel" data-panel="habitos">
+<div class="choicebox"><div class="field"><label for="tabaquismo">Tabaquismo</label><select id="tabaquismo" name="tabaquismo"><option value="">Sin especificar</option><option>No</option><option>Sí, actual</option><option>Exfumador</option></select></div>
+<div id="tobaccoDetails" class="grid" hidden>
+<div class="field"><label for="tab_inicio">Edad a la que comenzó a fumar</label><select id="tab_inicio" name="tab_inicio" data-age-options><option value="">Seleccionar edad</option></select></div>
+<div class="field" id="tabCeseWrap" hidden><label for="tab_cese">Edad a la que dejó de fumar</label><select id="tab_cese" name="tab_cese" data-age-options><option value="">Seleccionar edad</option></select></div>
+<div class="field"><label for="tab_cigarros">Cigarros al día</label><input id="tab_cigarros" name="tab_cigarros" type="number" min="0" max="100" step="1" inputmode="numeric"><p class="hint">Límite de captura provisional: 0 a 100 cigarros al día.</p></div>
+<div class="field"><label>Índice tabáquico</label><output id="tabIndex" class="calc-output" aria-live="polite">Completa los datos para calcular.</output></div>
+</div>
+<div id="passiveWrap" class="grid" hidden><div class="field"><label for="pasivo">Tabaquismo pasivo</label><select id="pasivo" name="pasivo"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field" id="passiveYearsWrap" hidden><label for="pasivo_anios">Años de exposición</label><select id="pasivo_anios" name="pasivo_anios" data-age-options><option value="">Seleccionar años</option></select></div></div>
+</div>
+<div class="choicebox"><div class="field"><label for="etilismo">Etilismo</label><select id="etilismo" name="etilismo"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option value="Antecedente">Lo dejó (antecedente)</option></select></div>
+<div id="alcoholDetails" class="grid" hidden>
+<div class="field"><label for="alcohol_ml">Cantidad consumida (mL por día de consumo)</label><input id="alcohol_ml" name="alcohol_ml" type="number" min="0" max="10000" step="1" inputmode="numeric"><output id="alcoholLiters" class="hint" aria-live="polite">Equivalencia: 0 L y 0 mL.</output></div>
+<div class="field"><label for="alcohol_days">Frecuencia (días por semana)</label><select id="alcohol_days" name="alcohol_days"><option value="">Seleccionar</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+<div class="field"><label for="alcohol_pct">Graduación alcohólica (% vol.)</label><input id="alcohol_pct" name="alcohol_pct" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Ej. 5, 8.5 o 13.8"></div>
+<div class="field"><label>Alcohol estimado</label><output id="alcoholGrams" class="calc-output" aria-live="polite">Completa los datos para calcular.</output></div>
+<p class="hint">El cálculo utiliza 0.789 g/mL como densidad del etanol. La graduación se captura directamente porque puede variar entre productos del mismo tipo.</p>
+</div></div>
+<div class="choicebox"><div class="field"><label for="biomasas">Exposición a biomasas</label><select id="biomasas" name="biomasas"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div>
+<div id="biomassDetails" class="grid" hidden>
+<div class="field"><label for="biomasa_horas">Horas al día que permanece encendido el fogón</label><select id="biomasa_horas" name="biomasa_horas" data-number-options="0,24"><option value="">Seleccionar horas</option></select></div>
+<div class="field"><label for="biomasa_anios">Tiempo de exposición (años)</label><select id="biomasa_anios" name="biomasa_anios" data-number-options="0,120"><option value="">Seleccionar años</option></select></div>
+<div class="field"><label>Exposición acumulada</label><output id="biomassResult" class="calc-output" aria-live="polite">Completa los datos para calcular.</output></div>
+</div></div>
+<div class="field"><label for="toxicomanias">Toxicomanías</label><select id="toxicomanias" name="toxicomanias"><option value="">Sin especificar</option><option>No</option><option>Sí</option><option>Antecedente</option></select></div>
+</div>
 <div class="tab-panel" data-panel="datos" hidden><div class="grid">
 <div class="field"><label>Estado civil</label><select name="estado_civil"><option value="">Seleccionar</option><option>Soltero</option><option>Casado</option><option>Unión libre</option><option>Divorciado</option><option>Viudo</option></select></div>
 <div class="field"><label>Número de hijos</label><select name="hijos" data-number-options="0,20"><option value="">Seleccionar</option></select></div>
@@ -174,6 +201,81 @@ document.querySelectorAll('[data-number-options]').forEach(select=>{
   const [min,max]=select.dataset.numberOptions.split(',').map(Number);
   for(let n=min;n<=max;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);select.append(opt);}
 });
+
+// Hábitos y exposiciones: campos condicionales y cálculos en vivo.
+function populateNumericSelect(select, min, max) {
+  for (let n=min;n<=max;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);select.append(opt);}
+}
+document.querySelectorAll('[data-age-options]').forEach(el=>populateNumericSelect(el,0,120));
+function clearAndHide(wrap) {
+  wrap.hidden=true;
+  wrap.querySelectorAll('input,select').forEach(el=>{el.value='';});
+}
+function currentAge() {
+  const birth=$('#nacimiento')?.value;
+  if(!birth) return null;
+  const b=new Date(birth+'T00:00:00');
+  const now=new Date();
+  let age=now.getFullYear()-b.getFullYear();
+  if(now.getMonth()<b.getMonth() || (now.getMonth()===b.getMonth() && now.getDate()<b.getDate())) age--;
+  return age>=0 && age<=120 ? age : null;
+}
+function updateTobacco() {
+  const status=$('#tabaquismo').value;
+  const details=$('#tobaccoDetails'), passive=$('#passiveWrap'), cese=$('#tabCeseWrap'), years=$('#passiveYearsWrap');
+  details.hidden=!(status==='Sí, actual'||status==='Exfumador');
+  passive.hidden=status!=='No';
+  cese.hidden=status!=='Exfumador';
+  if(details.hidden) { details.querySelectorAll('input,select').forEach(el=>el.value=''); $('#tabIndex').textContent='Completa los datos para calcular.'; }
+  if(cese.hidden) $('#tab_cese').value='';
+  if(passive.hidden) { $('#pasivo').value=''; clearAndHide(years); }
+  updatePassive(); updateTobaccoIndex();
+}
+function updatePassive() {
+  const show=$('#tabaquismo').value==='No' && $('#pasivo').value==='Sí';
+  const wrap=$('#passiveYearsWrap'); wrap.hidden=!show;
+  if(!show) $('#pasivo_anios').value='';
+}
+function updateTobaccoIndex() {
+  const status=$('#tabaquismo').value, start=$('#tab_inicio').value, cigs=$('#tab_cigarros').value;
+  const end=status==='Exfumador'?$('#tab_cese').value:currentAge();
+  const output=$('#tabIndex');
+  if(!start || cigs==='' || end===null || end==='') { output.textContent=status==='Sí, actual'&&!currentAge()?'Registra la fecha de nacimiento para calcular.':'Completa edad de inicio, duración y cigarros al día.'; return; }
+  const duration=Number(end)-Number(start);
+  if(duration<0){output.textContent='Revisa las edades: la edad final no puede ser menor que la edad de inicio.';return;}
+  const packs=duration*Number(cigs)/20;
+  output.textContent=`${duration} años × ${cigs} cigarros/día ÷ 20 = ${packs.toFixed(2)} paquetes-año`;
+}
+$('#tabaquismo').addEventListener('change',updateTobacco);
+$('#pasivo').addEventListener('change',updatePassive);
+['#tab_inicio','#tab_cese','#tab_cigarros','#nacimiento'].forEach(sel=>$(sel).addEventListener('input',updateTobaccoIndex));
+['#tab_inicio','#tab_cese'].forEach(sel=>$(sel).addEventListener('change',updateTobaccoIndex));
+function updateAlcohol() {
+  const show=['Sí','Antecedente'].includes($('#etilismo').value), wrap=$('#alcoholDetails');
+  wrap.hidden=!show;
+  if(!show) wrap.querySelectorAll('input,select').forEach(el=>el.value='');
+  const ml=Number($('#alcohol_ml').value), days=Number($('#alcohol_days').value), pct=Number($('#alcohol_pct').value);
+  const liters=Math.floor(ml/1000), remainder=ml%1000;
+  $('#alcoholLiters').textContent=`Equivalencia: ${liters} L y ${remainder} mL.`;
+  if(show && $('#alcohol_ml').value!=='' && $('#alcohol_days').value!=='' && $('#alcohol_pct').value!=='' && ml>=0 && days>=1 && pct>=0 && pct<=100) {
+    const grams=ml*days*(pct/100)*0.789;
+    $('#alcoholGrams').textContent=`${ml} mL × ${days} días × ${pct}% × 0.789 = ${grams.toFixed(1)} g de alcohol/semana`;
+  } else $('#alcoholGrams').textContent='Completa los datos para calcular.';
+}
+$('#etilismo').addEventListener('change',updateAlcohol);
+['#alcohol_ml','#alcohol_days','#alcohol_pct'].forEach(sel=>$(sel).addEventListener('input',updateAlcohol));
+function updateBiomass() {
+  const show=$('#biomasas').value==='Sí', wrap=$('#biomassDetails');
+  wrap.hidden=!show;
+  if(!show) wrap.querySelectorAll('select').forEach(el=>el.value='');
+  const hours=$('#biomasa_horas').value, years=$('#biomasa_anios').value;
+  $('#biomassResult').textContent=show&&hours!==''&&years!==''?`${hours} horas/día × ${years} años = ${Number(hours)*Number(years)} horas-año`:'Completa los datos para calcular.';
+}
+$('#biomasas').addEventListener('change',updateBiomass);
+['#biomasa_horas','#biomasa_anios'].forEach(sel=>$(sel).addEventListener('change',updateBiomass));
+populateNumericSelect($('#biomasa_horas'),0,24);
+populateNumericSelect($('#biomasa_anios'),0,120);
+updateTobacco(); updateAlcohol(); updateBiomass();
 
 // "Solo" es excluyente frente a las demás opciones de convivencia.
 const liveAlone=document.querySelector('[data-live-alone]');
@@ -367,7 +469,23 @@ function renderReport() {
     }).join(''));
 
   let apnp = '';
-  apnp += group('Hábitos y exposiciones', ['tabaquismo','pasivo','etilismo','biomasas','toxicomanias']);
+  apnp += group('Tabaquismo', ['tabaquismo','tab_inicio','tab_cese','tab_cigarros']);
+  if($('#tabaquismo').value==='Sí, actual'||$('#tabaquismo').value==='Exfumador') {
+    const start=$('#tab_inicio').value, cigs=$('#tab_cigarros').value, end=$('#tabaquismo').value==='Exfumador'?$('#tab_cese').value:currentAge();
+    if(start!==''&&cigs!==''&&end!==null&&end!==''&&Number(end)>=Number(start)) {
+      const duration=Number(end)-Number(start), packs=duration*Number(cigs)/20;
+      apnp += group('Índice tabáquico',[]) + `<div class="report-group"><h3>Índice tabáquico</h3><div class="report-item"><span class="report-label">Cálculo</span><span class="report-value">${esc(`${duration} años × ${cigs} cigarros/día ÷ 20 = ${packs.toFixed(2)} paquetes-año`)}</span></div></div>`;
+    }
+  }
+  if($('#tabaquismo').value==='No') apnp += group('Tabaquismo pasivo',['pasivo','pasivo_anios']);
+  apnp += group('Etilismo',['etilismo','alcohol_ml','alcohol_days','alcohol_pct']);
+  if(['Sí','Antecedente'].includes($('#etilismo').value)&&$('#alcohol_ml').value!==''&&$('#alcohol_days').value!==''&&$('#alcohol_pct').value!=='') {
+    const ml=Number($('#alcohol_ml').value), days=Number($('#alcohol_days').value), pct=Number($('#alcohol_pct').value), grams=ml*days*pct/100*0.789;
+    apnp += `<div class="report-group"><h3>Alcohol estimado por semana</h3><div class="report-item"><span class="report-label">Cálculo</span><span class="report-value">${esc(`${ml} mL × ${days} días × ${pct}% × 0.789 = ${grams.toFixed(1)} g de alcohol/semana`)}</span></div></div>`;
+  }
+  apnp += group('Exposición a biomasas',['biomasas','biomasa_horas','biomasa_anios']);
+  if($('#biomasas').value==='Sí'&&$('#biomasa_horas').value!==''&&$('#biomasa_anios').value!=='') apnp += `<div class="report-group"><h3>Exposición acumulada</h3><div class="report-item"><span class="report-label">Cálculo</span><span class="report-value">${esc(`${$('#biomasa_horas').value} horas/día × ${$('#biomasa_anios').value} años = ${Number($('#biomasa_horas').value)*Number($('#biomasa_anios').value)} horas-año`)}</span></div></div>`;
+  apnp += group('Toxicomanías', ['toxicomanias']);
   apnp += group('Datos del paciente', ['estado_civil','hijos','escolaridad','anios_escolaridad','actividad_maxima','situacion_laboral','economicamente','religion','religion_otra','originaria','residente']);
   apnp += checkboxGroup('Servicios del domicilio', ['domicilio_agua','domicilio_luz','domicilio_gas']);
   apnp += checkboxGroup('Personas con quienes vive', ['vive_con_esposa','vive_con_hijos','vive_con_padres','vive_con_hermanos','vive_con_solo','vive_con_otros']);
@@ -416,7 +534,7 @@ function fillTestData() {
   testCounter = 0;
   const controls = [...form.querySelectorAll('input:not([type=button]):not([type=reset]), textarea, select')];
   for (const el of controls) {
-    if (!el.name || el.type === 'hidden') continue;
+    if (!el.name || el.type === 'hidden' || /^(tabaquismo|pasivo|tab_|alcohol_|etilismo|biomasas|biomasa_)/.test(el.name)) continue;
     testCounter += 1;
     testValues.set(el.name, `respuesta ${testCounter}`);
   }
