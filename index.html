@@ -202,6 +202,7 @@ document.querySelectorAll('[data-number-options]').forEach(select=>{
   for(let n=min;n<=max;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);select.append(opt);}
 });
 
+const $ = (sel, root=document) => root.querySelector(sel);
 // Hábitos y exposiciones: campos condicionales y cálculos en vivo.
 function populateNumericSelect(select, min, max) {
   for (let n=min;n<=max;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);select.append(opt);}
@@ -395,7 +396,6 @@ document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>
 
 
 // Generador de nota: conserva la jerarquía clínica y agrupa las preguntas por apartado.
-const $ = (sel, root=document) => root.querySelector(sel);
 const form = $('#clinicalForm');
 const esc = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const testValues = new Map();
