@@ -242,7 +242,7 @@ function updatePassive() {
   if(!show) $('#pasivo_anios').value='';
 }
 function updateTobaccoIndex() {
-  const status=$('#tabaquismo').value, start=$('#tab_inicio').value, cigs=form.elements.namedItem('tab_cigarros')?.value || '';
+  const status=$('#tabaquismo').value, start=$('#tab_inicio').value, cigs=document.querySelector('[name="tab_cigarros"]:checked')?.value || '';
   const end=status==='Exfumador'?$('#tab_cese').value:currentAge();
   const output=$('#tabIndex');
   if(!start || cigs==='' || end===null || end==='') { output.textContent=status==='Sí, actual'&&!currentAge()?'Registra la fecha de nacimiento para calcular.':'Completa edad de inicio, duración y cigarros al día.'; return; }
