@@ -119,7 +119,7 @@
 <div id="tobaccoDetails" class="grid" hidden>
 <div class="field"><label for="tab_inicio">Edad a la que comenzó a fumar</label><select id="tab_inicio" name="tab_inicio" data-age-options><option value="">Seleccionar edad</option></select></div>
 <div class="field" id="tabCeseWrap" hidden><label for="tab_cese">Edad a la que dejó de fumar</label><select id="tab_cese" name="tab_cese" data-age-options><option value="">Seleccionar edad</option></select></div>
-<fieldset class="field food-frequency"><legend>Cigarros al día</legend><div class="number-buttons" id="cigaretteOptions"></div></fieldset>
+<div class="field"><label for="tab_cigarros">Cigarros al día</label><select id="tab_cigarros" name="tab_cigarros"><option value="">Seleccionar cantidad</option></select></div>
 <div class="field"><label>Índice tabáquico</label><output id="tabIndex" class="calc-output" aria-live="polite">Completa los datos para calcular.</output></div>
 </div>
 <div id="passiveWrap" class="grid" hidden><div class="field"><label for="pasivo">Tabaquismo pasivo</label><select id="pasivo" name="pasivo"><option value="">Sin especificar</option><option>No</option><option>Sí</option></select></div><div class="field" id="passiveYearsWrap" hidden><label for="pasivo_anios">Años de exposición</label><select id="pasivo_anios" name="pasivo_anios" data-age-options><option value="">Seleccionar años</option></select></div></div>
@@ -204,14 +204,13 @@ document.querySelectorAll('[data-number-options]').forEach(select=>{
 
 const $ = (sel, root=document) => root.querySelector(sel);
 // Selector por botones para cigarros al día (0 a 100; paso de 1).
-const cigaretteOptions=$('#cigaretteOptions');
-cigaretteOptions.innerHTML=Array.from({length:101},(_,n)=>`<label class="number-option"><input type="radio" name="tab_cigarros" value="${n}"><span>${n}</span></label>`).join('');
-cigaretteOptions.addEventListener('change',updateTobaccoIndex);
+$('#tab_cigarros').addEventListener('change',updateTobaccoIndex);
 // Hábitos y exposiciones: campos condicionales y cálculos en vivo.
 function populateNumericSelect(select, min, max) {
   for (let n=min;n<=max;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);select.append(opt);}
 }
-document.querySelectorAll('[data-age-options]').forEach(el=>populateNumericSelect(el,0,120));
+document.querySelectorAll('[data-age-options]').forEach(el=>populateNumericSelect(el,0,100));
+populateNumericSelect($('#tab_cigarros'),0,50);
 function clearAndHide(wrap) {
   wrap.hidden=true;
   wrap.querySelectorAll('input,select').forEach(el=>{el.value='';});
@@ -242,7 +241,7 @@ function updatePassive() {
   if(!show) $('#pasivo_anios').value='';
 }
 function updateTobaccoIndex() {
-  const status=$('#tabaquismo').value, start=$('#tab_inicio').value, cigs=document.querySelector('[name="tab_cigarros"]:checked')?.value || '';
+  const status=$('#tabaquismo').value, start=$('#tab_inicio').value, cigs=$('#tab_cigarros').value;
   const end=status==='Exfumador'?$('#tab_cese').value:currentAge();
   const output=$('#tabIndex');
   if(!start || cigs==='' || end===null || end==='') { output.textContent=status==='Sí, actual'&&!currentAge()?'Registra la fecha de nacimiento para calcular.':'Completa edad de inicio, duración y cigarros al día.'; return; }
@@ -252,7 +251,6 @@ function updateTobaccoIndex() {
   output.textContent=`${duration} años × ${cigs} cigarros/día ÷ 20 = ${packs.toFixed(2)}`;
 }
 $('#tabaquismo').addEventListener('change',updateTobacco);
-$('#cigaretteOptions').addEventListener('change',updateTobaccoIndex);
 $('#pasivo').addEventListener('change',updatePassive);
 ['#tab_inicio','#tab_cese','#nacimiento'].forEach(sel=>$(sel).addEventListener('input',updateTobaccoIndex));
 ['#tab_inicio','#tab_cese'].forEach(sel=>$(sel).addEventListener('change',updateTobaccoIndex));
