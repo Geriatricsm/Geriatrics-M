@@ -180,7 +180,20 @@
 <div class="choicebox"><div class="grid"><div class="field"><label for="apetito">Apetito</label><select id="apetito" name="apetito"><option value="">Seleccionar</option><option>Bueno</option><option>Malo</option><option>Sin apetito</option></select></div><div class="field"><label for="peso">Peso</label><select id="peso" name="peso"><option value="">Seleccionar</option><option>Sin pérdida</option><option>Aumento</option><option>Sin cambios</option></select></div><div class="field"><label for="dentadura">Dentadura</label><select id="dentadura" name="dentadura"><option value="">Seleccionar</option><option>Completa</option><option>Edéntula parcial</option><option>Edéntula total</option></select></div>
 <div class="field" id="protesisWrap" hidden><label for="protesis">Prótesis dental</label><select id="protesis" name="protesis"><option value="">Seleccionar</option><option>Fija</option><option>Removible</option></select></div><div class="field" id="adaptacionWrap" hidden><label for="adaptacion">Adaptación</label><select id="adaptacion" name="adaptacion"><option value="">Seleccionar</option><option>Buena</option><option>Mala</option></select></div>
 <div class="field"><label for="deglucion">Trastorno de la deglución</label><select id="deglucion" name="deglucion"><option value="">Seleccionar</option><option>No</option><option>Sí</option></select></div><div class="field" id="fasesWrap" hidden><span class="legend">Fase afectada</span><label class="check"><input type="checkbox" name="deglucion_fase_1"> Primera fase</label><label class="check"><input type="checkbox" name="deglucion_fase_2"> Segunda fase</label><label class="check"><input type="checkbox" name="deglucion_fase_3"> Tercera fase</label></div></div></div><div class="subhead">Frecuencia semanal de consumo</div><div class="grid three" id="foodFields"></div>
-<div class="subhead">Actividad física</div><div class="choicebox inline"><label class="check"><input type="checkbox" name="rutina_ejercicio"> Mantiene rutina de ejercicio</label><label class="check"><input type="checkbox" name="caminata"> Mantiene caminata diaria</label><label class="check"><input type="checkbox" name="tareas_hogar"> Realiza tareas del hogar</label></div>
+<div class="subhead">Actividad física</div>
+<div class="choicebox">
+<div class="field"><label>Mantiene actividad física</label><div class="inline"><label class="check"><input type="radio" name="actividad_fisica" value="Sí"> Sí</label><label class="check"><input type="radio" name="actividad_fisica" value="No"> No</label></div></div>
+<div id="actividadFisicaDetails" class="grid" hidden>
+<div class="field"><label for="actividad_veces">¿Cuántas veces por semana?</label><select id="actividad_veces" name="actividad_veces"><option value="">Seleccionar</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
+<div class="field"><label for="actividad_minutos">¿Cuánto tiempo al día?</label><select id="actividad_minutos" name="actividad_minutos"><option value="">Seleccionar</option><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="45">45 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option><option value="120">120 minutos</option><option value="180">180 minutos</option></select></div>
+<fieldset class="field activity-types"><legend class="legend">Tipo de actividad (puede seleccionar varias)</legend><div class="grid three">
+<label class="check"><input type="checkbox" name="actividad_tipo_0" value="Caminar"> Caminar</label><label class="check"><input type="checkbox" name="actividad_tipo_1" value="Trotar"> Trotar</label><label class="check"><input type="checkbox" name="actividad_tipo_2" value="Levantamiento de pesas"> Levantamiento de pesas</label><label class="check"><input type="checkbox" name="actividad_tipo_3" value="Calistenia"> Calistenia</label><label class="check"><input type="checkbox" name="actividad_tipo_4" value="Natación"> Natación</label><label class="check"><input type="checkbox" name="actividad_tipo_5" value="Yoga"> Yoga</label><label class="check"><input type="checkbox" id="actividad_tipo_otro" name="actividad_tipo_6" value="Otro"> Otro</label>
+</div><div id="actividadOtroWrap" class="field" hidden><label for="actividad_otro">Especificar otra actividad</label><input id="actividad_otro" name="actividad_otro"></div></fieldset>
+</div></div>
+<div class="choicebox"><div class="field"><label>Caminata diaria</label><div class="inline"><label class="check"><input type="radio" name="caminata_diaria" value="Sí"> Sí</label><label class="check"><input type="radio" name="caminata_diaria" value="No"> No</label></div></div>
+<div id="caminataTiempoWrap" class="field" hidden><label for="caminata_minutos">Tiempo de caminata</label><select id="caminata_minutos" name="caminata_minutos"><option value="">Seleccionar</option><option value="5">5 minutos</option><option value="10">10 minutos</option><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">60 minutos</option><option value="90">90 minutos</option></select></div></div>
+<div class="choicebox"><div class="field"><label>Realiza tareas del hogar</label><div class="inline"><label class="check"><input type="radio" name="tareas_hogar" value="Sí"> Sí</label><label class="check"><input type="radio" name="tareas_hogar" value="No"> No</label></div></div>
+<div id="tareasHogarWrap" class="field" hidden><label for="tareas_hogar_tipo">¿Completas o mínimas?</label><select id="tareas_hogar_tipo" name="tareas_hogar_tipo"><option value="">Seleccionar</option><option>Completas</option><option>Mínimas</option></select></div></div>
 <div class="subhead">Aferentación</div><div class="two-col"><div class="choicebox"><strong>Agudeza visual</strong><div class="field"><label>Descripción</label><input name="agudeza_visual"></div><label class="check"><input type="checkbox" name="visual_conservada"> Agudeza visual conservada</label><label class="check"><input type="checkbox" name="lente"> Sin uso de lente corrector</label></div><div class="choicebox"><strong>Agudeza auditiva</strong><div class="field"><label>Descripción</label><input name="agudeza_auditiva"></div><label class="check"><input type="checkbox" name="auditiva_conservada"> Agudeza auditiva conservada</label><label class="check"><input type="checkbox" name="auxiliar_auditivo"> Sin uso de auxiliar auditivo</label></div></div>
 <div class="subhead">Excretas</div><div class="two-col"><div class="field"><label>Evacuaciones / síntomas evacuatorios</label><textarea name="evacuaciones" placeholder="Sin síntomas evacuatorios; cada 24 horas, sin esfuerzo…"></textarea></div><div class="field"><label>Síntomas urinarios</label><textarea name="urinarios" placeholder="Sin síntomas urinarios; niega incontinencia…"></textarea></div></div>
 <div class="subhead">Higiene</div><div class="choicebox inline"><label class="check"><input type="checkbox" name="bano_diario"> Baño diario</label><label class="check"><input type="checkbox" name="aseo_dental"> Aseo dental cada 24 horas</label></div>
@@ -326,6 +339,27 @@ document.querySelectorAll('[name^="deglucion_fase_"]').forEach(selected=>{
   });
 });
 updateDentadura(); updateDeglucion();
+
+// Actividad física y campos condicionales.
+function updatePhysicalConditional(name,wrapSelector){
+ const value=form.elements.namedItem(name)?.value||'';
+ const wrap=document.querySelector(wrapSelector);
+ const show=value==='Sí';
+ wrap.hidden=!show;
+ if(!show) wrap.querySelectorAll('input,select').forEach(el=>{if(el.type==='checkbox'||el.type==='radio')el.checked=false;else el.value='';});
+}
+document.querySelectorAll('[name="actividad_fisica"]').forEach(el=>el.addEventListener('change',()=>updatePhysicalConditional('actividad_fisica','#actividadFisicaDetails')));
+document.querySelectorAll('[name="caminata_diaria"]').forEach(el=>el.addEventListener('change',()=>updatePhysicalConditional('caminata_diaria','#caminataTiempoWrap')));
+document.querySelectorAll('[name="tareas_hogar"]').forEach(el=>el.addEventListener('change',()=>updatePhysicalConditional('tareas_hogar','#tareasHogarWrap')));
+const actividadOtro=document.querySelector('#actividad_tipo_otro');
+actividadOtro.addEventListener('change',()=>{const wrap=document.querySelector('#actividadOtroWrap');wrap.hidden=!actividadOtro.checked;if(wrap.hidden)document.querySelector('#actividad_otro').value='';});
+function syncPhysicalActivity(){
+ updatePhysicalConditional('actividad_fisica','#actividadFisicaDetails');
+ updatePhysicalConditional('caminata_diaria','#caminataTiempoWrap');
+ updatePhysicalConditional('tareas_hogar','#tareasHogarWrap');
+ document.querySelector('#actividadOtroWrap').hidden=!actividadOtro.checked;
+}
+syncPhysicalActivity();
 
 // El control deslizante muestra inmediatamente el porcentaje seleccionado.
 const platillo=document.querySelector('#platillo');
@@ -551,7 +585,19 @@ function renderReport() {
   fn += checkboxGroup('Bebidas consumidas', ['bebida_0','bebida_1','bebida_2','bebida_3','bebida_4','bebida_5']);
   fn += checkboxGroup('Fases del trastorno de la deglución', ['deglucion_fase_1','deglucion_fase_2','deglucion_fase_3']);
   fn += group('Frecuencia semanal de consumo', ['food_huevo','food_carne','food_leguminosas','food_lácteos','food_frutas','food_verduras','food_cereales','food_harinas']);
-  fn += checkboxGroup('Actividad física', ['rutina_ejercicio','caminata','tareas_hogar']);
+  const actividadFisica=form.elements.namedItem('actividad_fisica').value;
+  if(actividadFisica==='Sí'||actividadFisica==='No') {
+    let physical=group('Mantiene actividad física',['actividad_fisica']);
+    if(actividadFisica==='Sí') {
+      physical+=group('Frecuencia y duración',['actividad_veces','actividad_minutos']);
+      const types=['Caminar','Trotar','Levantamiento de pesas','Calistenia','Natación','Yoga'].filter((_,i)=>form.elements.namedItem('actividad_tipo_'+i).checked);
+      if(document.querySelector('#actividad_tipo_otro').checked){const other=$('#actividad_otro').value.trim();types.push(other?'Otro: '+other:'Otro');}
+      if(types.length) physical+='<div class="report-item"><span class="report-label">Tipo de actividad</span><span class="report-value">'+esc(types.join(', '))+'</span></div>';
+    }
+    fn+='<div class="report-group"><h3>Actividad física</h3>'+physical+'</div>';
+  }
+  fn += group('Caminata diaria',['caminata_diaria','caminata_minutos']);
+  fn += group('Tareas del hogar',['tareas_hogar','tareas_hogar_tipo']);
   fn += group('Aferentación · Agudeza visual', ['agudeza_visual']);
   fn += checkboxGroup('Aferentación · Visión', ['visual_conservada','lente']);
   fn += group('Aferentación · Agudeza auditiva', ['agudeza_auditiva']);
@@ -588,7 +634,7 @@ function fillTestData() {
   alert(`Se asignaron ${testCounter} respuestas de prueba secuenciales. Al generar el PDF aparecerán como “respuesta 1”, “respuesta 2”, etc.`);
 }
 document.querySelectorAll('#fillTest, [data-fill-test]').forEach(btn=>btn.addEventListener('click', fillTestData));
-form.addEventListener('reset',()=>{ testValues.clear(); testCounter=0; setTimeout(()=>{ setInitialDateTime(); updateDentadura(); updateDeglucion(); },0); });
+form.addEventListener('reset',()=>{ testValues.clear(); testCounter=0; setTimeout(()=>{ setInitialDateTime(); updateDentadura(); updateDeglucion(); syncPhysicalActivity(); },0); });
 window.addEventListener('beforeprint',renderReport);
 // También prepara el documento al pulsar el botón, para que la vista previa esté actualizada.
 
