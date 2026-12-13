@@ -342,7 +342,7 @@ updateDentadura(); updateDeglucion();
 
 // Actividad física y campos condicionales.
 function updatePhysicalConditional(name,wrapSelector){
- const value=form.elements.namedItem(name)?.value||'';
+ const value=document.querySelector('[name="'+name+'"]:checked')?.value||'';
  const wrap=document.querySelector(wrapSelector);
  const show=value==='Sí';
  wrap.hidden=!show;
