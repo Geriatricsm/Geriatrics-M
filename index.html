@@ -574,7 +574,7 @@ function fillTestData() {
   alert(`Se asignaron ${testCounter} respuestas de prueba secuenciales. Al generar el PDF aparecerán como “respuesta 1”, “respuesta 2”, etc.`);
 }
 document.querySelectorAll('#fillTest, [data-fill-test]').forEach(btn=>btn.addEventListener('click', fillTestData));
-form.addEventListener('reset',()=>{ testValues.clear(); testCounter=0; setTimeout(setInitialDateTime,0); });
+form.addEventListener('reset',()=>{ testValues.clear(); testCounter=0; setTimeout(()=>{ setInitialDateTime(); updateDentadura(); updateDeglucion(); },0); });
 window.addEventListener('beforeprint',renderReport);
 // También prepara el documento al pulsar el botón, para que la vista previa esté actualizada.
 
